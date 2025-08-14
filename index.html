@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduLife Africa – Learn. Earn. Grow.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f172a;         /* slate-900 */
+      --panel:#111827;      /* gray-900 */
+      --muted:#334155;      /* slate-700 */
+      --card:#0b1224;       /* custom deep */
+      --accent:#22c55e;     /* green-500 */
+      --accent-2:#60a5fa;   /* blue-400 */
+      --text:#e5e7eb;       /* gray-200 */
+      --text-dim:#cbd5e1;   /* slate-300 */
+      --warning:#f59e0b;    /* amber-500 */
+      --danger:#ef4444;     /* red-500 */
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;scroll-behavior:smooth}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#030712);color:var(--text)}
+
+    /* --- Layout --- */
+    .container{width:min(1100px,92%);margin-inline:auto}
+    header{position:sticky;top:0;background:rgba(3,7,18,.7);backdrop-filter:blur(8px);z-index:50;border-bottom:1px solid #1f2937}
+    .nav{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:.9rem 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px}
+    .logo{width:36px;height:36px;border-radius:12px;background:conic-gradient(from 180deg,var(--accent),var(--accent-2));box-shadow:0 6px 20px rgba(96,165,250,.45)}
+    .nav-actions{display:flex;gap:10px;align-items:center}
+    .btn{border:none;cursor:pointer;border-radius:999px;padding:.6rem 1rem;font-weight:600}
+    .btn.accent{background:var(--accent);color:#052e16}
+    .btn.ghost{background:#111827;border:1px solid #1f2937;color:var(--text)}
+    .btn.small{padding:.45rem .8rem;font-size:.9rem}
+
+    /* --- Hero --- */
+    .hero{padding:50px 0 28px}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+    .tag{display:inline-flex;align-items:center;gap:8px;border:1px solid #1f2937;background:#0b1224;border-radius:999px;padding:6px 10px;color:var(--text-dim);font-size:.88rem}
+    .title{font-size:clamp(1.8rem,3.2vw,3rem);line-height:1.1;margin:.6rem 0 .3rem}
+    .subtitle{color:var(--text-dim);max-width:58ch;}
+    .hero-card{background:radial-gradient(1200px 400px at -20% -30%,rgba(96,165,250,.18),transparent 40%),
+               radial-gradient(1000px 400px at 120% 120%,rgba(34,197,94,.18),transparent 40%),
+               #0b1224;border:1px solid #1f2937;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .stat{background:#0f172a;border:1px solid #1f2937;border-radius:12px;padding:12px;text-align:center}
+    .stat .big{font-size:1.4rem;font-weight:800}
+
+    /* --- Sections --- */
+    section{padding:22px 0}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+    h2{margin:0;font-size:clamp(1.2rem,2.2vw,1.6rem)}
+    .grid{display:grid;gap:14px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    .card{background:var(--card);border:1px solid #1f2937;border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+    .card h3{margin:.2rem 0 .5rem;font-size:1.02rem}
+    .muted{color:var(--text-dim);font-size:.95rem}
+
+    /* --- Progress bar --- */
+    .progress{height:10px;background:#0f172a;border-radius:999px;border:1px solid #1f2937;overflow:hidden}
+    .progress > div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s ease}
+
+    /* --- Forms & inputs --- */
+    input,select,textarea{width:100%;padding:.7rem;border-radius:12px;border:1px solid #1f2937;background:#0f172a;color:var(--text)}
+    label{font-size:.9rem;color:var(--text-dim)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+    /* --- List & badges --- */
+    .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #1f2937;background:#111827;color:var(--text-dim);border-radius:999px;padding:4px 8px;font-size:.8rem}
+    .badges{display:flex;flex-wrap:wrap;gap:8px}
+
+    /* --- Footer --- */
+    footer{padding:24px 0;color:#9ca3af;text-align:center}
+
+    /* --- Responsive --- */
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid.cols-3{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      .grid.cols-3,.grid.cols-2{grid-template-columns:1fr}
+      .row{grid-template-columns:1fr}
+      .nav{flex-wrap:wrap;gap:10px}
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= NAVBAR ================= -->
+  <header aria-label="Main navigation">
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>EduLife Africa</span>
+      </div>
+      <div class="nav-actions">
+        <button id="langToggle" class="btn small ghost" aria-live="polite">🇿🇦 isiZulu</button>
+        <button class="btn small accent" onclick="document.getElementById('learn').scrollIntoView({behavior:'smooth'})">Start Learning</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <div class="container hero">
+    <div class="hero-grid">
+      <div>
+        <span class="tag">🌍 <span data-i18n="tag_line">Education that unlocks income, locally.</span></span>
+        <h1 class="title" data-i18n="hero_title">Learn job‑ready skills. Earn micro‑rewards. Build your future.</h1>
+        <p class="subtitle" data-i18n="hero_desc">A data‑light, mobile‑first learning app for African youth. Complete bite‑sized lessons, plan your budget, and unlock opportunities near you.</p>
+        <div class="stats" role="group" aria-label="Impact stats">
+          <div class="stat"><div class="big" id="statLessons">0</div><div class="muted" data-i18n="stat_lessons">Lessons completed</div></div>
+          <div class="stat"><div class="big" id="statPoints">0</div><div class="muted" data-i18n="stat_points">Impact points</div></div>
+          <div class="stat"><div class="big" id="statBudget">R0</div><div class="muted" data-i18n="stat_budget">Monthly balance</div></div>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Quick actions">
+        <div class="section-title"><h2 data-i18n="quick_start">Quick Start</h2></div>
+        <div class="grid cols-2">
+          <button class="btn ghost" onclick="document.getElementById('learn').scrollIntoView({behavior:'smooth'})">📚 <span data-i18n="btn_lessons">Do a mini‑lesson</span></button>
+          <button class="btn ghost" onclick="document.getElementById('budget').scrollIntoView({behavior:'smooth'})">💸 <span data-i18n="btn_budget">Plan your budget</span></button>
+          <button class="btn ghost" onclick="document.getElementById('earn').scrollIntoView({behavior:'smooth'})">🏅 <span data-i18n="btn_earn">Claim rewards</span></button>
+          <button class="btn ghost" onclick="document.getElementById('opps').scrollIntoView({behavior:'smooth'})">🧭 <span data-i18n="btn_opps">Find opportunities</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LEARN: Micro-lessons ================= -->
+  <section id="learn" class="container">
+    <div class="section-title">
+      <h2>📚 <span data-i18n="learn_title">Micro‑Lessons (5–8 min)</span></h2>
+      <div class="badges">
+        <span class="pill">⏱️ <span data-i18n="learn_light">Data‑light</span></span>
+        <span class="pill">📴 <span data-i18n="learn_offline">Works offline (cached)</span></span>
+      </div>
+    </div>
+    <div class="progress" aria-label="Course progress"><div id="progressBar"></div></div>
+    <p class="muted" style="margin:.5rem 0 1rem" data-i18n="learn_help">Tap a card, read the tip, then press Complete to earn points.</p>
+
+    <div class="grid cols-3" id="lessonGrid" aria-live="polite"></div>
+  </section>
+
+  <!-- ================= EARN: Micro-rewards ================= -->
+  <section id="earn" class="container">
+    <div class="section-title">
+      <h2>🏅 <span data-i18n="earn_title">Earn Impact Points</span></h2>
+      <div class="badges" id="badgeRow"></div>
+    </div>
+    <div class="card">
+      <h3 data-i18n="earn_how">How it works</h3>
+      <p class="muted" data-i18n="earn_desc">Complete lessons and useful tasks to earn points. Points unlock badges you can show to mentors, NGOs, or potential employers.</p>
+      <div class="grid cols-3" id="taskGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= BUDGET: Simple calculator ================= -->
+  <section id="budget" class="container">
+    <div class="section-title">
+      <h2>💸 <span data-i18n="budget_title">Budget Planner</span></h2>
+      <span class="pill" id="balancePill">R0</span>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div>
+          <label for="income" data-i18n="budget_income">Monthly income (R)</label>
+          <input id="income" type="number" min="0" placeholder="0" />
+        </div>
+        <div>
+          <label for="expenses" data-i18n="budget_expenses">Monthly expenses (R)</label>
+          <input id="expenses" type="number" min="0" placeholder="0" />
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn accent" id="calcBtn" data-i18n="budget_calc">Calculate Balance</button>
+        <button class="btn ghost" id="saveBudget" data-i18n="budget_save">Save</button>
+        <button class="btn ghost" id="resetBudget" data-i18n="budget_reset">Reset</button>
+      </div>
+      <div style="margin-top:12px">
+        <p class="muted" id="budgetTip"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OPPORTUNITIES: local, low-data ================= -->
+  <section id="opps" class="container">
+    <div class="section-title">
+      <h2>🧭 <span data-i18n="opps_title">Find Opportunities</span></h2>
+      <div class="badges">
+        <span class="pill">📶 <span data-i18n="opps_low">Low‑data resources</span></span>
+        <span class="pill">🌐 <span data-i18n="opps_local">Local to Africa</span></span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div>
+          <label for="country" data-i18n="opps_country">Country</label>
+          <select id="country">
+            <option value="all">All</option>
+            <option value="ZA">South Africa</option>
+            <option value="KE">Kenya</option>
+            <option value="NG">Nigeria</option>
+            <option value="GH">Ghana</option>
+            <option value="TZ">Tanzania</option>
+          </select>
+        </div>
+        <div>
+          <label for="type" data-i18n="opps_type">Type</label>
+          <select id="type">
+            <option value="all">All</option>
+            <option value="scholarship">Scholarship</option>
+            <option value="internship">Internship</option>
+            <option value="training">Training</option>
+            <option value="grant">Micro‑grant</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:10px" class="grid cols-2" id="oppsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= MENTOR: simple request form ================= -->
+  <section id="mentor" class="container">
+    <div class="section-title">
+      <h2>🤝 <span data-i18n="mentor_title">Request a Mentor (Demo)</span></h2>
+      <span class="pill">🔒 <span data-i18n="mentor_safe">Your details stay on your device</span></span>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div>
+          <label for="name" data-i18n="mentor_name">Your name</label>
+          <input id="name" placeholder="e.g., Vuyelwa" />
+        </div>
+        <div>
+          <label for="skill" data-i18n="mentor_skill">Skill to grow</label>
+          <input id="skill" placeholder="e.g., Front‑end dev" />
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <label for="note" data-i18n="mentor_note">Short note</label>
+        <textarea id="note" rows="3" placeholder="Tell a mentor what you’re aiming for..."></textarea>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="btn accent" id="requestMentor" data-i18n="mentor_request">Save Request (Local)</button>
+        <button class="btn ghost" id="clearMentor" data-i18n="mentor_clear">Clear</button>
+      </div>
+      <p class="muted" id="mentorStatus" style="margin-top:10px"></p>
+    </div>
+  </section>
+
+  <footer class="container">
+    <small>© <span id="year"></span> EduLife Africa • <span data-i18n="footer_line">Built with love for African learners. FNB App Academy</span></small>
+  </footer>
+
+  <script>
+    // ===============================
+    // i18n (English + isiZulu basic)
+    // ===============================
+    const DICT = {
+      en: {
+        tag_line: "Education that unlocks income, locally.",
+        hero_title: "Learn job‑ready skills. Earn micro‑rewards. Build your future.",
+        hero_desc: "A data‑light, mobile‑first learning app for African youth. Complete bite‑sized lessons, plan your budget, and unlock opportunities near you.",
+        stat_lessons: "Lessons completed", stat_points: "Impact points", stat_budget: "Monthly balance",
+        quick_start: "Quick Start", btn_lessons:"Do a mini‑lesson", btn_budget:"Plan your budget", btn_earn:"Claim rewards", btn_opps:"Find opportunities",
+        learn_title: "Micro‑Lessons (5–8 min)", learn_light:"Data‑light", learn_offline:"Works offline (cached)", learn_help:"Tap a card, read the tip, then press Complete to earn points.",
+        earn_title:"Earn Impact Points", earn_how:"How it works", earn_desc:"Complete lessons and useful tasks to earn points. Points unlock badges you can show to mentors, NGOs, or potential employers.",
+        budget_title:"Budget Planner", budget_income:"Monthly income (R)", budget_expenses:"Monthly expenses (R)", budget_calc:"Calculate Balance", budget_save:"Save", budget_reset:"Reset",
+        opps_title:"Find Opportunities", opps_low:"Low‑data resources", opps_local:"Local to Africa", opps_country:"Country", opps_type:"Type",
+        mentor_title:"Request a Mentor (Demo)", mentor_safe:"Your details stay on your device", mentor_name:"Your name", mentor_skill:"Skill to grow", mentor_note:"Short note", mentor_request:"Save Request (Local)", mentor_clear:"Clear",
+        footer_line:"Built with love for African learners. Beginner‑friendly HTML/CSS/JS."
+      },
+      zu: {
+        tag_line: "Imfundo evula amathuba emali, endaweni yakho.",
+        hero_title: "Fundisisa amakhono emsebenzini. Thola imiklomelo emincane. Yakha ikusasa.",
+        hero_desc: "Uhlelo lokufunda olonga idatha, lweselula kubasha base‑Africa. Qeda izifundo ezimfishane, hlela isabelomali, uthole amathuba eduze kwakho.",
+        stat_lessons: "Izifundo eziqediwe", stat_points: "Amaphuzu omthelela", stat_budget: "Ibhalansi yanyanga zonke",
+        quick_start: "Qala Ngokushesha", btn_lessons:"Yenza isifundo esincane", btn_budget:"Hlela isabelomali", btn_earn:"Thola imiklomelo", btn_opps:"Thola amathuba",
+        learn_title: "Izifundo Ezimfishane (5–8 min)", learn_light:"Isebenzisa idatha encane", learn_offline:"Iyasebenza ngaphandle kwe-inthanethi (igcinwa)", learn_help:"Chofoza ikhadi, funda, bese uthi Qeda ukuze uthole amaphuzu.",
+        earn_title:"Thola Amaphuzu", earn_how:"Kusebenza kanjani", earn_desc:"Qeda izifundo nemisebenzi ewusizo ukuze uthole amaphuzu. Amaphuzu avula amabheji ongawabonga kubaxhasi noma kubaqashi.",
+        budget_title:"Isabelomali", budget_income:"Imali engenayo (R)", budget_expenses:"Izindleko (R)", budget_calc:"Bala Ibhalansi", budget_save:"Londoloza", budget_reset:"Setha kabusha",
+        opps_title:"Thola Amathuba", opps_low:"Amakhasi adatha encane", opps_local:"Endaweni yase‑Africa", opps_country:"Izwe", opps_type:"Uhlobo",
+        mentor_title:"Cela Umeluleki (Demo)", mentor_safe:"Imininingwane ihlala kudivayisi yakho", mentor_name:"Igama lakho", mentor_skill:"Ikhono olifunayo", mentor_note:"Umlayezo omfushane", mentor_request:"Londoloza (Kudivayisi)", mentor_clear:"Sula",
+        footer_line:"Kwakhiwe ngenhliziyo kubafundi base‑Africa. I‑HTML/CSS/JS elula kubasafunda."
+      }
+    };
+
+    let currentLang = localStorage.getItem('lang') || 'en';
+    const $ = (sel, ctx=document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
+
+    function applyLang(){
+      const dict = DICT[currentLang];
+      $$('[data-i18n]').forEach(el=>{
+        const key = el.getAttribute('data-i18n');
+        if(dict[key]) el.textContent = dict[key];
+      });
+      $('#langToggle').textContent = currentLang==='en' ? '🇿🇦 isiZulu' : '🇬🇧 English';
+    }
+
+    $('#langToggle').addEventListener('click', ()=>{
+      currentLang = currentLang === 'en' ? 'zu' : 'en';
+      localStorage.setItem('lang', currentLang);
+      applyLang();
+    });
+
+    // ===============================
+    // Lessons (simple, offline‑friendly)
+    // ===============================
+    const LESSONS = [
+      { id:'mindset', title:'Growth Mindset', tip:'Small daily practice beats big rare effort. Start with 20 minutes a day.', pts: 10 },
+      { id:'cv', title:'CV Basics', tip:'Keep it to one page. Use action verbs like “built”, “led”, “designed”.', pts: 15 },
+      { id:'budgeting', title:'50/30/20 Rule', tip:'Essentials 50%, wants 30%, savings & debt 20% – adjust to your reality.', pts: 15 },
+      { id:'freelance', title:'Micro‑Freelancing', tip:'Offer quick services (CV typing, poster design) to local shops & NGOs.', pts: 20 },
+      { id:'digital', title:'Data Savings', tip:'Use Wi‑Fi for downloads, turn off auto‑play videos, and compress images.', pts: 10 },
+      { id:'pitch', title:'1‑Minute Pitch', tip:'Who you are, what you can do, and one result you achieved.', pts: 20 },
+      { id:'network', title:'Local Network', tip:'Attend free community events; ask one person about their career path.', pts: 10 },
+      { id:'safety', title:'Online Safety', tip:'Never share your ID or OTP. Use strong, unique passwords.', pts: 10 },
+      { id:'study', title:'Study Habit', tip:'Pomodoro: 25 min focus + 5 min break. Repeat 4 times.', pts: 10 }
+    ];
+
+    const tasks = [
+      { id:'task-id-docs', label:'Scan or photograph your certificates clearly', pts: 10 },
+      { id:'task-email', label:'Create a professional email name', pts: 10 },
+      { id:'task-volunteer', label:'Do 2 hours of volunteering this week', pts: 20 },
+      { id:'task-portfolio', label:'Make a one‑page portfolio (Google Doc link)', pts: 25 },
+      { id:'task-internet', label:'Find 3 free courses for your goal', pts: 15 },
+      { id:'task-pitch', label:'Record your 1‑minute pitch on your phone', pts: 20 }
+    ];
+
+    function loadProgress(){
+      const data = JSON.parse(localStorage.getItem('progress')||'{}');
+      return { lessons: data.lessons||{}, points: data.points||0 };
+    }
+    function saveProgress(p){ localStorage.setItem('progress', JSON.stringify(p)); }
+
+    function renderLessons(){
+      const grid = $('#lessonGrid');
+      grid.innerHTML = '';
+      const progress = loadProgress();
+      LESSONS.forEach(ls=>{
+        const done = !!progress.lessons[ls.id];
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <h3>${ls.title}</h3>
+          <p class="muted">${ls.tip}</p>
+          <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
+            <span class="pill">+${ls.pts} pts</span>
+            <button class="btn ${done?'ghost':'accent'} small" aria-pressed="${done}" data-id="${ls.id}">${done?'✓ Completed':'Complete'}</button>
+          </div>
+        `;
+        card.querySelector('button').addEventListener('click',()=>toggleLesson(ls));
+        grid.appendChild(card);
+      });
+      updateProgressBar();
+    }
+
+    function toggleLesson(ls){
+      const p = loadProgress();
+      if(p.lessons[ls.id]){ // un-complete
+        delete p.lessons[ls.id];
+        p.points = Math.max(0, p.points - ls.pts);
+      } else {
+        p.lessons[ls.id] = true;
+        p.points += ls.pts;
+      }
+      saveProgress(p);
+      renderLessons();
+      renderTasks();
+      updateStats();
+    }
+
+    function updateProgressBar(){
+      const p = loadProgress();
+      const total = LESSONS.length;
+      const done = Object.keys(p.lessons).length;
+      const pc = Math.round((done/total)*100);
+      $('#progressBar').style.width = pc + '%';
+    }
+
+    // ===============================
+    // Tasks & badges
+    // ===============================
+    function renderTasks(){
+      const grid = $('#taskGrid');
+      grid.innerHTML = '';
+      const p = loadProgress();
+      tasks.forEach(t=>{
+        const wrap = document.createElement('div');
+        wrap.className = 'card';
+        const checked = localStorage.getItem('task_'+t.id)==='1';
+        wrap.innerHTML = `
+          <label style="display:flex;gap:10px;align-items:flex-start">
+            <input type="checkbox" ${checked?'checked':''} aria-label="${t.label}" />
+            <div>
+              <strong>${t.label}</strong>
+              <div class="muted">+${t.pts} pts</div>
+            </div>
+          </label>
+        `;
+        const cb = wrap.querySelector('input');
+        cb.addEventListener('change', ()=>{
+          localStorage.setItem('task_'+t.id, cb.checked?'1':'0');
+          const p2 = loadProgress();
+          p2.points = tasks.reduce((sum, tk)=>sum + (localStorage.getItem('task_'+tk.id)==='1'?tk.pts:0), Object.keys(p2.lessons).reduce((s,id)=>{
+            const lesson = LESSONS.find(l=>l.id===id); return s + (lesson?lesson.pts:0);
+          },0));
+          saveProgress(p2); updateStats(); renderBadges();
+        });
+        grid.appendChild(wrap);
+      });
+      renderBadges();
+    }
+
+    function renderBadges(){
+      const row = $('#badgeRow');
+      row.innerHTML = '';
+      const p = loadProgress();
+      const levels = [
+        {name:'Starter', need:30, emoji:'🌱'},
+        {name:'Doer', need:80, emoji:'🚀'},
+        {name:'Community', need:150, emoji:'🤝'},
+      ];
+      levels.forEach(l=>{
+        const got = p.points>=l.need;
+        const badge = document.createElement('span');
+        badge.className = 'pill';
+        badge.style.opacity = got?1:.6;
+        badge.innerHTML = `${l.emoji} ${l.name} • ${l.need} pts`;
+        row.appendChild(badge);
+      });
+    }
+
+    // ===============================
+    // Budget calculator
+    // ===============================
+    function calcBudget(){
+      const income = Number($('#income').value||0);
+      const expenses = Number($('#expenses').value||0);
+      const bal = income - expenses;
+      $('#balancePill').textContent = (bal<0?'-R':'R') + Math.abs(bal);
+      $('#statBudget').textContent = (bal<0?'-R':'R') + Math.abs(bal);
+      const tip = bal>=0
+        ? `Great! You have R${bal} left. Try saving 10% (R${Math.round(bal*0.1)}).`
+        : `Short by R${Math.abs(bal)}. Reduce a non‑essential by 20% or seek a small gig.`;
+      $('#budgetTip').textContent = tip;
+      localStorage.setItem('budget', JSON.stringify({income, expenses, bal}));
+    }
+
+    $('#calcBtn').addEventListener('click', calcBudget);
+    $('#saveBudget').addEventListener('click', ()=>{
+      localStorage.setItem('budget', JSON.stringify({
+        income:Number($('#income').value||0),
+        expenses:Number($('#expenses').value||0),
+        bal:Number($('#income').value||0)-Number($('#expenses').value||0)
+      }));
+      $('#budgetTip').textContent = 'Saved locally.';
+      updateStats();
+    });
+    $('#resetBudget').addEventListener('click', ()=>{
+      $('#income').value=''; $('#expenses').value=''; calcBudget();
+    });
+
+    // ===============================
+    // Opportunities (demo data)
+    // ===============================
+    const OPP_DATA = [
+      {country:'ZA', type:'training', title:'Youth Coding Bootcamp (Free Saturdays)', link:'#', desc:'Beginner sessions with community mentors. Bring your phone or a library PC.'},
+      {country:'ZA', type:'scholarship', title:'Local Municipality Study Bursary', link:'#', desc:'For low‑income families; covers fees and transport.'},
+      {country:'KE', type:'internship', title:'Agritech Internship – Field Assistant', link:'#', desc:'Stipend provided; learn digital farm tools.'},
+      {country:'NG', type:'grant', title:'Micro‑Enterprise Grant (Women 18–35)', link:'#', desc:'Seed funding for small businesses.'},
+      {country:'GH', type:'training', title:'Digital Marketing Short Course', link:'#', desc:'Evening classes; data‑light materials.'},
+      {country:'TZ', type:'internship', title:'Health Outreach Internship', link:'#', desc:'Stipend + certificate on completion.'}
+    ];
+
+    function renderOpps(){
+      const c = $('#country').value; const t = $('#type').value;
+      const grid = $('#oppsGrid'); grid.innerHTML='';
+      OPP_DATA.filter(o => (c==='all'||o.country===c) && (t==='all'||o.type===t))
+        .forEach(o=>{
+          const card = document.createElement('article');
+          card.className='card';
+          card.innerHTML = `<h3>${o.title}</h3><p class='muted'>${o.desc}</p><div class='badges'><span class='pill'>${o.country}</span><span class='pill'>${o.type}</span></div>`;
+          grid.appendChild(card);
+        });
+    }
+
+    $('#country').addEventListener('change', renderOpps);
+    $('#type').addEventListener('change', renderOpps);
+
+    // ===============================
+    // Mentor request (local only)
+    // ===============================
+    $('#requestMentor').addEventListener('click', ()=>{
+      const data = { name:$('#name').value.trim(), skill:$('#skill').value.trim(), note:$('#note').value.trim(), when:Date.now() };
+      localStorage.setItem('mentor_req', JSON.stringify(data));
+      $('#mentorStatus').textContent = 'Saved locally. Show this screen to a mentor at your next community event.';
+    });
+    $('#clearMentor').addEventListener('click', ()=>{
+      localStorage.removeItem('mentor_req'); $('#name').value=''; $('#skill').value=''; $('#note').value='';
+      $('#mentorStatus').textContent = 'Cleared.';
+    });
+
+    // ===============================
+    // Stats & init
+    // ===============================
+    function updateStats(){
+      const p = loadProgress();
+      $('#statLessons').textContent = Object.keys(p.lessons).length;
+      $('#statPoints').textContent = p.points;
+      const b = JSON.parse(localStorage.getItem('budget')||'{}');
+      if(typeof b.bal === 'number'){
+        $('#statBudget').textContent = (b.bal<0?'-R':'R') + Math.abs(b.bal);
+        $('#balancePill').textContent = (b.bal<0?'-R':'R') + Math.abs(b.bal);
+      }
+    }
+
+    function loadBudget(){
+      const b = JSON.parse(localStorage.getItem('budget')||'{}');
+      if(b.income!=null) $('#income').value = b.income;
+      if(b.expenses!=null) $('#expenses').value = b.expenses;
+      if(typeof b.bal === 'number') $('#budgetTip').textContent = b.bal>=0?`Saved with R${b.bal} left.`:`Saved with -R${Math.abs(b.bal)}.`;
+    }
+
+    function cacheBasic(){
+      // Simple hint for offline caching using the browser (no service worker here for simplicity).
+      // Opening the app once keeps content available in history/localStorage.
+      // For a real PWA, add a service worker + manifest (can be a next step).
+    }
+
+    // Boot
+    (function init(){
+      applyLang();
+      renderLessons();
+      renderTasks();
+      renderOpps();
+      loadBudget();
+      updateStats();
+      $('#year').textContent = new Date().getFullYear();
+      cacheBasic();
+    })();
+  </script>
+</body>
+</html>
